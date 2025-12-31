@@ -1,0 +1,762 @@
+/* src/components/Teacher/Teacher.css */
+
+/* Container Layout */
+.teacher-container {
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+/* Sidebar Styles */
+.teacher-sidebar {
+  width: 250px;
+  background: #89929e;
+  color: white;
+  padding: 30px 0;
+}
+
+.teacher-sidebar h3 {
+  padding: 0 20px;
+  margin-bottom: 30px;
+  font-size: 24px;
+}
+
+.teacher-sidebar nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.teacher-sidebar nav a {
+  color: white;
+  text-decoration: none;
+  padding: 15px 20px;
+  transition: background 0.3s;
+  border-left: 3px solid transparent;
+}
+
+.teacher-sidebar nav a:hover,
+.teacher-sidebar nav a.active {
+  background: #9daec4d3;
+  border-left-color: #ecf0f1;
+}
+
+/* Main Content Area */
+.teacher-content {
+  flex: 1;
+  padding: 40px;
+  background: #f5f7fa;
+}
+
+/* Teacher Home Dashboard */
+.teacher-home h2 {
+  margin-bottom: 30px;
+  color: #2c3e50;
+  font-size: 28px;
+}
+
+/* Statistics Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.stat-card {
+  background: #E5F0FF;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  color: white;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card h3 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.stat-card p {
+  font-size: 1.1rem;
+  opacity: 0.95;
+}
+
+/* .stat-card:nth-child(2) {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+}
+
+.stat-card:nth-child(3) {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+} */
+
+/* Schedule Management */
+.schedule-management h2,
+.appointment-requests h2,
+.messages-view h2 {
+  margin-bottom: 25px;
+  color: #2c3e50;
+  font-size: 1.8rem;
+  border-bottom: 3px solid #b3c6e7;
+  padding-bottom: 10px;
+  display: inline-block;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header-actions h2 {
+  margin: 0;
+}
+
+/* Schedule Form */
+.schedule-form {
+  background: rgb(160, 175, 185);
+  backdrop-filter: blur(13px);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #8B5CF6;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Schedules List */
+.schedules-list {
+  background: rgba(154, 186, 196, 0.438);
+  backdrop-filter: blur(13px);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.schedules-list p {
+  text-align: center;
+  padding: 40px;
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+
+/* Table Styles */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  color: rgb(90, 85, 85);
+  background-color: rgb(80, 127, 146);
+}
+
+thead th {
+  padding: 18px 15px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+tbody tr {
+  border-bottom: 1px solid #ecf0f1;
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background-color: #82acd696;
+  backdrop-filter: blur(13px);
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody td {
+  padding: 16px 15px;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+/* Appointment Requests */
+.appointment-requests p,
+.messages-view p {
+  text-align: center;
+  color: #7f8c8d;
+  font-size: 1.1rem;
+  padding: 40px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.appointments-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.appointment-card {
+  background: #F3E8FF;
+  padding: 25px;
+  border-radius: 10px;
+  border: 1px solid #E9D5FF;
+  backdrop-filter: blur(13px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.appointment-card:hover {
+  transform: translateY(-5px);
+}
+
+.appointment-card h3 {
+  color: #5c6268;
+  margin-bottom: 15px;
+  font-size: 1.3rem;
+}
+
+.appointment-card p {
+  margin-bottom: 10px;
+  color: #555;
+  text-align: left;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 0.95rem;
+}
+
+.appointment-card p strong {
+  color: #2c3e50;
+}
+
+/* Status Badges */
+.status-pending {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #FEF3C7;
+  color: #92400E;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-approved {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #D1FAE5;
+  color: #065F46;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-rejected {
+  display: inline-block;
+  padding: 4px 12px;
+  background: #FEE2E2;
+  color: #991B1B;
+  border-radius: 15px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.action-buttons button {
+  flex: 1;
+}
+
+/* Messages */
+.messages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.message-card {
+  background: rgba(117, 151, 165, 0.438);
+  backdrop-filter: blur(23px);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s;
+}
+
+.message-card:hover {
+  transform: translateX(5px);
+}
+
+.message-card h4 {
+  color: rgba(33, 40, 43, 0.911);
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+}
+
+.message-date {
+  color: #888;
+  font-size: 0.85rem;
+  margin-bottom: 15px;
+}
+
+.message-content {
+  color: #555;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+/* Button Styles */
+.btn-primary {
+  background-color: #8B5CF6;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: #7C3AED;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(139, 92, 246, 0.3);
+}
+
+.btn-success {
+  background-color: #10B981;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-success:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+}
+
+.btn-danger {
+  background-color: #EF4444;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn-danger:hover {
+  background-color: #DC2626;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(239, 68, 68, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .teacher-container {
+    flex-direction: column;
+  }
+  
+  .teacher-sidebar {
+    width: 100%;
+  }
+  
+  .teacher-sidebar nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .teacher-sidebar nav a {
+    white-space: nowrap;
+  }
+  
+  .teacher-content {
+    padding: 20px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .appointments-list {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .header-actions h2 {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .teacher-content {
+    padding: 15px;
+  }
+
+  .schedule-form {
+    padding: 20px;
+  }
+
+  .stat-card {
+    padding: 20px;
+    background: #CCEFFF;
+  }
+
+  .stat-card h3 {
+    font-size: 2.5rem;
+  }
+
+  table {
+    font-size: 0.85rem;
+  }
+
+  thead th,
+  tbody td {
+    padding: 12px 10px;
+  }
+
+  .appointment-card {
+    padding: 20px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-buttons button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .teacher-sidebar h3 {
+    font-size: 20px;
+  }
+
+  .teacher-home h2 {
+    font-size: 22px;
+  }
+
+  .stat-card h3 {
+    font-size: 2rem;
+  }
+
+  .stat-card p {
+    font-size: 0.95rem;
+  }
+
+  .schedule-management h2,
+  .appointment-requests h2,
+  .messages-view h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stats-grid,
+.schedules-list,
+.appointments-list,
+.messages-list {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Scrollbar Styling */
+.teacher-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.teacher-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.teacher-content::-webkit-scrollbar-thumb {
+  background: #8B5CF6;
+  border-radius: 4px;
+}
+
+.teacher-content::-webkit-scrollbar-thumb:hover {
+  background: #7C3AED;
+}
+
+/* 
+src/components/Student/Student.css
+.teacher-container {
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+
+.teacher-sidebar {
+  width: 250px;
+  background: #83868b;
+  color: white;
+  padding: 30px 0;
+}
+
+.teacher-sidebar h3 {
+  padding: 0 20px;
+  margin-bottom: 30px;
+  font-size: 24px;
+}
+
+.teacher-sidebar nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-card {
+  background: #CCEFFF;
+  backdrop-filter: blur(13px);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  color: white;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.teacher-sidebar nav a {
+  color: white;
+  text-decoration: none;
+  padding: 15px 20px;
+  transition: background 0.3s;
+  border-left: 3px solid transparent;
+}
+
+.teacher-sidebar nav a:hover,
+.teacher-sidebar nav a.active {
+  background: #aaaaaa;
+  border-left-color: #ecf0f1;
+}
+
+.teacher-content {
+  flex: 1;
+  padding: 40px;
+  background: #f5f7fa;
+}
+
+.teacher-home h2,
+.search-teachers h2,
+.my-appointments h2 {
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+.search-bar {
+  margin-bottom: 30px;
+}
+
+.search-bar input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+.search-bar input:focus {
+  outline: none;
+  border-color: #9cafb8;
+}
+
+.teachers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.teacher-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s;
+}
+
+.teacher-card:hover {
+  transform: translateY(-5px);
+}
+
+.teacher-card h3 {
+  color: #4786b1;
+  margin-bottom: 15px;
+}
+
+.teacher-card p {
+  margin-bottom: 10px;
+  color: #555;
+}
+
+.teacher-card button {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.booking-form-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background: white;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.close-btn {
+  background: none;
+  color: #8e44ad;
+  padding: 10px 0;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+.booking-form h3 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #2c3e50;
+}
+
+.booking-form button[type="submit"] {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.appointment-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-left: 4px solid #8e44ad;
+}
+
+.appointment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.appointment-header h3 {
+  color: #2c3e50;
+  margin: 0;
+}
+
+.appointment-approved {
+  margin-top: 15px;
+  padding: 10px;
+  background: #d4edda;
+  color: #155724;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+.appointment-rejected {
+  margin-top: 15px;
+  padding: 10px;
+  background: #f8d7da;
+  color: #721c24;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+@media (max-width: 968px) {
+  .teacher-container {
+    flex-direction: column;
+  }
+  
+  .teacher-sidebar {
+    width: 100%;
+  }
+  
+  .teacher-sidebar nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  
+  .teachers-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .booking-form-container {
+    padding: 20px;
+  }
+} */
